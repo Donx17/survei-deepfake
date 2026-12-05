@@ -6,6 +6,10 @@ const doneView = () => `<div class="sv">${bar()}<div class="card empty"><h2 styl
 async function init() {
   try { INS = await (await fetch("/instrument.json")).json(); }
   catch { return frame(`<div class="card empty"><h2>Survei tidak dapat dimuat</h2><p class="mu">Muat ulang halaman ini.</p></div>`); }
+  try {
+    const st = await (await fetch("/api/status")).json();
+    if (!st.open || st.full) return frame(`<div class="sv"><div class="card empty"><h2>Survei sedang ditutup</h2><p class="mu">${st.full ? "Jumlah responden yang dibutuhkan sudah terpenuhi." : "Pengumpulan data belum atau sudah tidak dibuka."} Terima kasih atas minat Anda.</p></div></div>`);
+  } catch {}
   STEPS = ["intro", "demo", ...INS.blok.map(b => b.k), "done"];
   try { if (localStorage.getItem("survei-terkirim")) step = STEPS.length - 1; } catch {}
   render();
