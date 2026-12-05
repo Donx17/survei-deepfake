@@ -7,6 +7,9 @@ export const redis = new Redis({
   token: process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN,
 });
 
+export const RESP = "resp"; // hash: id responden -> jawaban
+export const CFG = "cfg";   // pengaturan survei
+
 let cache;
 export function instrument() {
   if (!cache) cache = JSON.parse(readFileSync(new URL("../public/instrument.json", import.meta.url), "utf8"));
@@ -18,4 +21,9 @@ export function passwordOk(input) {
   if (!real || typeof input !== "string") return false;
   const a = Buffer.from(input), b = Buffer.from(real);
   return a.length === b.length && timingSafeEqual(a, b);
+}
+
+export async function getCfg() {
+  const c = (await redis.get(CFG)) || {};
+  return { open: c.open !== false, quota: Math.max(0, parseInt(c.quota) || 0) };
 }

@@ -1,13 +1,14 @@
-import { redis, instrument } from "./_lib.js";
+import { randomUUID } from "node:crypto";
+import { redis, instrument, getCfg, RESP } from "./_lib.js";
 
-const bad = (res, msg) => res.status(400).json({ error: msg });
+const bad = (res, msg, code = 400) => res.status(code).json({ error: msg });
 
 export default async function handler(req, res) {
-  if (req.method !== "POST") return res.status(405).json({ error: "Metode tidak diizinkan." });
+  if (req.method !== "POST") return bad(res, "Metode tidak diizinkan.", 405);
   let body = req.body;
   try { if (typeof body === "string") body = JSON.parse(body); } catch { return bad(res, "Format data tidak valid."); }
   body = body || {};
-  if (body.hp) return res.status(200).json({ ok: true }); // jebakan bot: kolom tersembunyi terisi
+  if (body.hp) return res.status(200).json({ ok: true }); // jebakan bot
 
   const a = body.ans || {}, ins = instrument(), row = {};
   for (const d of ins.demografi) {
@@ -28,10 +29,13 @@ export default async function handler(req, res) {
   }
   row.ts = Date.now();
   try {
-    await redis.rpush("responses", row);
+    const cfg = await getCfg();
+    if (!cfg.open) return bad(res, "Survei sedang ditutup.", 403);
+    if (cfg.quota && (await redis.hlen(RESP)) >= cfg.quota) return bad(res, "Kuota responden sudah terpenuhi.", 403);
+    await redis.hset(RESP, { [randomUUID()]: row });
     return res.status(201).json({ ok: true });
   } catch (e) {
     console.error(e);
-    return res.status(500).json({ error: "Penyimpanan belum dikonfigurasi atau sedang gangguan." });
+    return bad(res, "Penyimpanan belum dikonfigurasi atau sedang gangguan.", 500);
   }
 }
