@@ -1,3 +1,5 @@
+/* font dimuat tanpa memblokir tampilan awal; jika gagal/lambat, font sistem dipakai */
+(() => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"; document.head.appendChild(l); })();
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const f2 = v => (v == null || isNaN(v)) ? "–" : v.toFixed(2).replace(".", ",");

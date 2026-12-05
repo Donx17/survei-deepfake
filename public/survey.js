@@ -3,16 +3,21 @@ const frame = h => { $("#app").innerHTML = head() + h; };
 const bar = () => `<div class="stp">${STEPS.slice(0, -1).map((_, i) => `<i class="${i < step ? "d" : i === step ? "a" : ""}"></i>`).join("")}</div>`;
 const doneView = () => `<div class="sv">${bar()}<div class="card empty"><h2 style="color:var(--t)">Terima kasih, jawaban Anda sudah terkirim</h2><p class="mu">Partisipasi Anda membantu penelitian ini. Anda boleh menutup halaman ini.</p></div></div>`;
 
+const closedView = st => frame(`<div class="sv"><div class="card empty"><h2>Survei sedang ditutup</h2><p class="mu">${st.full ? "Jumlah responden yang dibutuhkan sudah terpenuhi." : "Pengumpulan data belum atau sudah tidak dibuka."} Terima kasih atas minat Anda.</p></div></div>`);
+
 async function init() {
-  try { INS = await (await fetch("/instrument.json")).json(); }
+  // kedua permintaan berjalan paralel; halaman TIDAK menunggu API/Redis (cold start) untuk tampil
+  const insP = fetch("/instrument.json").then(r => { if (!r.ok) throw 0; return r.json(); });
+  const stP = fetch("/api/status").then(r => r.json()).catch(() => null);
+  try { INS = await insP; }
   catch { return frame(`<div class="card empty"><h2>Survei tidak dapat dimuat</h2><p class="mu">Muat ulang halaman ini.</p></div>`); }
-  try {
-    const st = await (await fetch("/api/status")).json();
-    if (!st.open || st.full) return frame(`<div class="sv"><div class="card empty"><h2>Survei sedang ditutup</h2><p class="mu">${st.full ? "Jumlah responden yang dibutuhkan sudah terpenuhi." : "Pengumpulan data belum atau sudah tidak dibuka."} Terima kasih atas minat Anda.</p></div></div>`);
-  } catch {}
   STEPS = ["intro", "demo", ...INS.blok.map(b => b.k), "done"];
   try { if (localStorage.getItem("survei-terkirim")) step = STEPS.length - 1; } catch {}
+  // beri status maksimal 700 ms agar tidak ada kilatan "ditutup"; jika lebih lambat, tampil dulu lalu dikoreksi
+  const quick = await Promise.race([stP, new Promise(r => setTimeout(r, 700, undefined))]);
+  if (quick && (!quick.open || quick.full) && STEPS[step] !== "done") return closedView(quick);
   render();
+  if (quick === undefined) { const st = await stP; if (st && (!st.open || st.full) && STEPS[step] === "intro") closedView(st); }
 }
 
 async function submit() {

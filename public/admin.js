@@ -1,5 +1,10 @@
 let INS, rows = [], cfg = { open: true, quota: 0 }, pw = "", sample = false, tab = "ringkas", q = "", pg = 0, sel = new Set();
 const PER = 15;
+/* pustaka ekspor (±1 MB) dimuat hanya saat tombol unduh Excel/PDF diklik, bukan saat halaman dibuka */
+const LIBS = { xl: ["https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"], pd: ["https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"] }, loaded = {};
+const loadJs = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("Pustaka ekspor gagal dimuat. Periksa koneksi lalu coba lagi.")); document.head.appendChild(s); });
+const needLib = k => loaded[k] || (loaded[k] = (async () => { for (const u of LIBS[k]) await loadJs(u); })().catch(e => { delete loaded[k]; throw e; }));
+const run = async f => { try { await f(); } catch (e) { toast(e.message || "Unduhan gagal.", true); } };
 const getB = k => INS.blok.find(b => b.k === k);
 const pct = (rs, f) => rs.length ? Math.round(100 * rs.filter(f).length / rs.length) : 0;
 const hbar = (l, v, max, txt, col) => `<div class="br"><span>${esc(l)}</span><div class="tr"><i style="left:0;width:${Math.max(0, v / max * 100)}%;${col ? "background:" + col : ""}"></i></div><b>${txt}</b></div>`;
@@ -71,7 +76,7 @@ function draw() {
   $("#rl").onclick = load; $("#smp").onclick = () => { sample = !sample; load(); };
   $("#out").onclick = () => { try { sessionStorage.removeItem("pw"); } catch {} pw = ""; sample = false; login(); };
   document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
-  if (n) { $("#xl").onclick = toExcel; $("#cs").onclick = toCsv; $("#pd").onclick = toPdf; $("#js").onclick = toJson; }
+  if (n) { $("#xl").onclick = () => run(toExcel); $("#cs").onclick = () => run(toCsv); $("#pd").onclick = () => run(toPdf); $("#js").onclick = () => run(toJson); }
   if (tab === "data") bindData(); if (tab === "atur") bindAtur();
 }
 
@@ -156,7 +161,8 @@ function toCsv() {
   dl(`data_survei_deepfake_${stamp()}.csv`, "\ufeff" + [keys.join(","), ...d.map(o => keys.map(k => JSON.stringify(o[k] ?? "")).join(","))].join("\r\n"), "text/csv;charset=utf-8");
 }
 function toJson() { dl(`cadangan_survei_deepfake_${stamp()}.json`, JSON.stringify({ dibuat: new Date().toISOString(), jumlah: rows.length, data: rows }, null, 2), "application/json"); }
-function toExcel() {
+async function toExcel() {
+  toast("Menyiapkan Excel…"); await needLib("xl");
   const A = analyze(), wb = XLSX.utils.book_new(), dv = getB(INS.dv);
   const add = (a, name) => XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(a), name);
   add(dataRows(), "Data");
@@ -165,7 +171,8 @@ function toExcel() {
   add(INS.blok.flatMap(b => b.q.map((t, i) => ({ Kode: b.k + (i + 1), Variabel: b.t, Pernyataan: t }))), "Kamus variabel");
   XLSX.writeFile(wb, `data_survei_deepfake_${stamp()}.xlsx`);
 }
-function toPdf() {
+async function toPdf() {
+  toast("Menyiapkan PDF…"); await needLib("pd");
   const { jsPDF } = window.jspdf, d = new jsPDF(), A = analyze(), dv = getB(INS.dv);
   d.setFontSize(15); d.text("Laporan Survei: " + INS.judul, 14, 16, { maxWidth: 182 });
   d.setFontSize(10); d.text(`Dibuat ${new Date().toLocaleString("id-ID")}  |  Responden: ${A.n} dari target ${INS.target}  |  Rata-rata ${dv.k}: ${f2(mean(A.y))}`, 14, 34, { maxWidth: 182 });
