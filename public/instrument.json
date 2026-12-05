@@ -1,0 +1,176 @@
+{
+  "judul": "Persepsi Kerentanan Privasi Pengguna Instagram terhadap Deepfake",
+  "target": 405,
+  "usia": [
+    18,
+    30
+  ],
+  "dv": "KR",
+  "skala": {
+    "label": [
+      "Sangat Tidak Setuju",
+      "Tidak Setuju",
+      "Netral",
+      "Setuju",
+      "Sangat Setuju"
+    ],
+    "singkat": [
+      "STS",
+      "TS",
+      "N",
+      "S",
+      "SS"
+    ]
+  },
+  "luar_jawa": [
+    "Sumatera",
+    "Kalimantan",
+    "Sulawesi",
+    "Bali dan Nusa Tenggara",
+    "Maluku dan Papua"
+  ],
+  "blok": [
+    {
+      "k": "PD",
+      "t": "Pengetahuan tentang deepfake",
+      "d": "Seberapa Anda memahami deepfake (manipulasi wajah/suara berbasis AI)?",
+      "q": [
+        "Saya memahami apa yang dimaksud dengan deepfake.",
+        "Saya tahu bahwa foto dan video di Instagram dapat dimanipulasi dengan AI.",
+        "Saya mampu membedakan konten deepfake dari konten asli."
+      ]
+    },
+    {
+      "k": "KP",
+      "t": "Kesadaran privasi",
+      "d": "Sikap Anda terhadap privasi di Instagram.",
+      "q": [
+        "Saya peduli terhadap siapa saja yang dapat melihat konten saya di Instagram.",
+        "Saya rutin memeriksa pengaturan privasi akun Instagram saya.",
+        "Saya khawatir data pribadi saya disalahgunakan pihak lain."
+      ]
+    },
+    {
+      "k": "PU",
+      "t": "Kebiasaan membagikan konten",
+      "d": "Kebiasaan Anda mengunggah konten di Instagram.",
+      "q": [
+        "Saya sering mengunggah foto atau video yang menampilkan wajah saya.",
+        "Saya membagikan aktivitas pribadi (lokasi, keluarga, rutinitas) di Instagram.",
+        "Saya mengunggah konten secara publik tanpa membatasi penonton."
+      ]
+    },
+    {
+      "k": "PI",
+      "t": "Paparan informasi deepfake",
+      "d": "Seberapa sering Anda terpapar informasi tentang deepfake.",
+      "q": [
+        "Saya sering melihat berita atau konten tentang deepfake.",
+        "Saya sering melihat kasus korban penyalahgunaan deepfake di media sosial.",
+        "Saya mendapat informasi tentang deepfake dari orang di sekitar saya."
+      ]
+    },
+    {
+      "k": "PG",
+      "t": "Pengalaman pribadi dan sekitar",
+      "d": "Pengalaman Anda terkait penyalahgunaan konten dan deepfake.",
+      "q": [
+        "Saya pernah mengalami penyalahgunaan foto atau video pribadi di media sosial.",
+        "Orang yang saya kenal pernah menjadi korban deepfake.",
+        "Saya pernah menemukan konten deepfake di Instagram."
+      ]
+    },
+    {
+      "k": "EF",
+      "t": "Efikasi diri perlindungan",
+      "d": "Keyakinan Anda dalam melindungi diri.",
+      "q": [
+        "Saya tahu cara melindungi foto dan video saya dari penyalahgunaan.",
+        "Saya tahu cara melaporkan konten deepfake di Instagram.",
+        "Saya yakin mampu mengendalikan penggunaan foto saya oleh orang lain."
+      ]
+    },
+    {
+      "k": "KR",
+      "t": "Persepsi kerentanan privasi terhadap deepfake",
+      "d": "Penilaian Anda terhadap risiko pada diri Anda sendiri.",
+      "q": [
+        "Foto/video saya di Instagram mudah dijadikan bahan deepfake.",
+        "Saya merasa mungkin menjadi korban deepfake.",
+        "Privasi saya di Instagram rentan terancam oleh deepfake.",
+        "Dampak jika saya menjadi korban deepfake akan sangat merugikan saya."
+      ]
+    }
+  ],
+  "demografi": [
+    {
+      "k": "usia",
+      "t": "Usia (tahun)",
+      "type": "num"
+    },
+    {
+      "k": "gender",
+      "t": "Jenis kelamin",
+      "o": [
+        "Perempuan",
+        "Laki-laki",
+        "Memilih tidak menjawab"
+      ]
+    },
+    {
+      "k": "daerah",
+      "t": "Daerah tempat tinggal",
+      "o": [
+        "Jabodetabek",
+        "Banten di luar Jabodetabek",
+        "Jawa lainnya",
+        "Sumatera",
+        "Kalimantan",
+        "Sulawesi",
+        "Bali dan Nusa Tenggara",
+        "Maluku dan Papua"
+      ]
+    },
+    {
+      "k": "durasi",
+      "t": "Durasi menggunakan Instagram",
+      "o": [
+        "Kurang dari 1 tahun",
+        "1-3 tahun",
+        "Lebih dari 3 sampai 5 tahun",
+        "Lebih dari 5 tahun"
+      ]
+    },
+    {
+      "k": "status",
+      "t": "Status utama",
+      "o": [
+        "Pelajar atau mahasiswa",
+        "Bekerja",
+        "Lainnya"
+      ]
+    },
+    {
+      "k": "penyalahgunaan",
+      "t": "Pengalaman penyalahgunaan foto (sendiri atau dikenal)",
+      "o": [
+        "Tidak",
+        "Ya, saya sendiri",
+        "Ya, orang yang saya kenal",
+        "Ya, saya sendiri dan orang yang saya kenal",
+        "Memilih tidak menjawab"
+      ]
+    },
+    {
+      "k": "kanal",
+      "t": "Dari mana Anda mengetahui survei ini?",
+      "o": [
+        "Kampus atau komunitas pelajar",
+        "Komunitas kerja atau organisasi pemuda",
+        "Media sosial",
+        "Aplikasi pesan",
+        "Lainnya"
+      ]
+    }
+  ]
+}
